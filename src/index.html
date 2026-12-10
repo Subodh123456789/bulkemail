@@ -31,6 +31,7 @@
             <p>Thoughtful campaigns start with people who want to hear from you.</p>
           </div>
           <button class="nav-item settings-link" data-page="settings"><span class="nav-icon">⚙</span> Settings</button>
+          <button class="nav-item about-link" data-page="about"><span class="nav-icon">✦</span> About Mailflow</button>
           <div class="profile">
             <div class="avatar">M</div>
             <div><strong>My workspace</strong><span>Local account</span></div>
@@ -146,6 +147,53 @@
             <div class="from-restriction"><span>ⓘ</span> For account safety, sender email must match your authenticated account address.</div>
             <div class="settings-actions"><button class="button button-quiet" id="test-smtp">Test connection</button><button class="button button-primary" id="save-smtp">Save settings</button></div>
             <div id="settings-message" class="settings-message" role="status"></div>
+          </section>
+        </section>
+
+        <section class="page" id="page-about">
+          <div class="page-heading compact">
+            <div>
+              <div class="eyebrow">A NOTE FROM MAILFLOW</div>
+              <h1>Email, with intention<span class="heading-dot">.</span></h1>
+              <p class="subtitle">A little more about the workspace behind your next great send.</p>
+            </div>
+          </div>
+          <section class="about-hero card">
+            <div class="about-copy">
+              <span class="about-kicker"><span>✳</span> CAMPAIGNS WITH CARE</span>
+              <h2>Good email starts with good intentions.</h2>
+              <p>Mailflow helps you write thoughtful campaigns, stay close to your audience, and send to people who genuinely want to hear from you.</p>
+              <div class="about-version"><span class="version-dot"></span> Mailflow Desktop <span class="version-divider">·</span> Version 1.0.0</div>
+            </div>
+            <div class="about-illustration" aria-hidden="true">
+              <div class="illustration-orbit orbit-one"></div>
+              <div class="illustration-orbit orbit-two"></div>
+              <div class="illustration-spark spark-one">✦</div>
+              <div class="illustration-spark spark-two">✳</div>
+              <div class="illustration-envelope"><span class="envelope-mark">m</span><span class="envelope-line"></span><span class="envelope-line short"></span><span class="envelope-stamp">✳</span></div>
+            </div>
+          </section>
+          <div class="about-values">
+            <article class="card about-value-card">
+              <div class="about-value-icon lavender">♡</div>
+              <h3>People, not just addresses</h3>
+              <p>Import opted-in contacts, make each message personal, and keep unsubscribe choices respected.</p>
+            </article>
+            <article class="card about-value-card">
+              <div class="about-value-icon mint">⌂</div>
+              <h3>Your data stays yours</h3>
+              <p>Contacts, drafts, templates, and activity stay on this device. SMTP credentials use secure system storage.</p>
+            </article>
+            <article class="card about-value-card">
+              <div class="about-value-icon peach">✉</div>
+              <h3>Thoughtful by default</h3>
+              <p>Messages go out individually, at a steady pace, with your authenticated sender and postal details.</p>
+            </article>
+          </div>
+          <section class="about-note">
+            <div class="about-note-mark">✦</div>
+            <div><strong>Made for messages that matter.</strong><p>Mailflow is a local desktop tool—not a mailing-list service. Keep your SMTP provider’s rules in mind, and always honor opt-outs.</p></div>
+            <button class="button button-quiet" data-about-settings>Review settings <span>→</span></button>
           </section>
         </section>
       </main>
