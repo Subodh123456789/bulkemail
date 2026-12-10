@@ -37,6 +37,36 @@ jobs:
         run: npm run check
       - name: Build installer
         run: ${{ matrix.command }}
+      - name: Smoke test packaged Windows app
+        if: matrix.platform == 'Windows'
+        shell: pwsh
+        run: |
+          $profile = Join-Path $env:RUNNER_TEMP "mailflow-smoke-profile"
+          $application = Join-Path $PWD "dist/win-unpacked/Mailflow.exe"
+          $process = Start-Process -FilePath $application -ArgumentList @(
+            "--user-data-dir=$profile",
+            "--remote-debugging-port=9222",
+            "--disable-gpu"
+          ) -PassThru
+          try {
+            $page = $null
+            for ($attempt = 0; $attempt -lt 20; $attempt++) {
+              try {
+                $targets = Invoke-RestMethod -Uri "http://127.0.0.1:9222/json/list" -TimeoutSec 2
+                $page = $targets | Where-Object { $_.type -eq "page" -and $_.url -like "*index.html" } | Select-Object -First 1
+                if ($page) { break }
+              } catch {
+                Start-Sleep -Seconds 1
+              }
+            }
+            if (-not $page) { throw "Mailflow did not load its main page within 20 seconds." }
+            if ($page.title -ne "Mailflow") { throw "Unexpected app page title: $($page.title)" }
+            Write-Output "Packaged UI loaded: $($page.title)"
+          } finally {
+            if (-not $process.HasExited) {
+              Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue
+            }
+          }
       - name: Upload installers
         uses: actions/upload-artifact@v4
         with:
