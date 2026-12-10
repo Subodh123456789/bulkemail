@@ -8,11 +8,11 @@
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder",
-    "build:win": "electron-builder --win nsis",
-    "build:linux": "electron-builder --linux AppImage deb",
-    "build:dir": "electron-builder --win dir",
-    "build:linux:dir": "electron-builder --linux dir",
+    "build": "electron-builder --publish never",
+    "build:win": "electron-builder --win nsis --publish never",
+    "build:linux": "electron-builder --linux AppImage deb --publish never",
+    "build:dir": "electron-builder --win dir --publish never",
+    "build:linux:dir": "electron-builder --linux dir --publish never",
     "check": "node --check src/main.cjs && node --check src/preload.cjs && node --check src/renderer.js"
   },
   "dependencies": {
