@@ -25,9 +25,9 @@ jobs:
             command: npm run build:linux
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7.2.0
         with:
           node-version: 22.12
           cache: npm
@@ -68,7 +68,7 @@ jobs:
             }
           }
       - name: Upload installers
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: Mailflow-${{ matrix.platform }}
           path: |
