@@ -28,7 +28,7 @@ function escapeHtml(value) {
 function setPage(name) {
   $$(".page").forEach((page) => page.classList.toggle("active", page.id === `page-${name}`));
   $$(".nav-item[data-page]").forEach((item) => item.classList.toggle("active", item.dataset.page === name));
-  const labels = { campaign: "New campaign", contacts: "Audience", templates: "Templates", activity: "Activity", settings: "Settings" };
+  const labels = { campaign: "New campaign", contacts: "Audience", templates: "Templates", activity: "Activity", settings: "Settings", about: "About Mailflow" };
   $("#crumb-current").textContent = labels[name];
   if (name === "contacts") renderContacts();
   if (name === "templates") renderTemplates();
@@ -237,6 +237,7 @@ function readCsvFile(file) {
 
 $$(".nav-item[data-page]").forEach((item) => item.addEventListener("click", () => setPage(item.dataset.page)));
 $("#open-settings").addEventListener("click", () => setPage("settings"));
+$("[data-about-settings]").addEventListener("click", () => setPage("settings"));
 $("#browse-csv").addEventListener("click", () => activeCsvInput.click());
 $("#contacts-import").addEventListener("click", () => { setPage("campaign"); activeCsvInput.click(); });
 activeCsvInput.addEventListener("change", () => readCsvFile(activeCsvInput.files[0]));
