@@ -12,6 +12,8 @@ Mailflow is an offline-first Windows and Linux desktop workspace for permission-
 
 Run `npm run build` on the target operating system to create its native package in `dist`. Alternatively, run `npm run build:win` on Windows for the NSIS installer, or `npm run build:linux` on Linux for AppImage and Debian packages. `npm run build:dir` and `npm run build:linux:dir` create unpacked builds for quick checks.
 
+The **Build desktop installers** GitHub Actions workflow packages both platforms on each push to `main`. Download the Windows installer or Linux AppImage/`.deb` from the successful workflow run’s **Artifacts** section.
+
 ## First use
 
 1. Open **Email settings** and enter the SMTP host, port, account email, sender display name, app password, and postal address. The sender email must match the authenticated SMTP account. For providers such as Gmail, use an app password.
