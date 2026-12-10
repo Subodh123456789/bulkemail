@@ -4,11 +4,15 @@
   "description": "A desktop workspace for permission-based email campaigns.",
   "main": "src/main.cjs",
   "author": "Subodh Subedi",
+  "desktopName": "Mailflow",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win nsis",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win nsis",
+    "build:linux": "electron-builder --linux AppImage deb",
     "build:dir": "electron-builder --win dir",
+    "build:linux:dir": "electron-builder --linux dir",
     "check": "node --check src/main.cjs && node --check src/preload.cjs && node --check src/renderer.js"
   },
   "dependencies": {
@@ -29,6 +33,16 @@
     ],
     "win": {
       "target": "nsis"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "maintainer": "Subodh Subedi <144120415+Subodh123456789@users.noreply.github.com>",
+      "category": "Network",
+      "syncDesktopName": true,
+      "synopsis": "Permission-based email campaign desktop app"
     },
     "nsis": {
       "oneClick": false,

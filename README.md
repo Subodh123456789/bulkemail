@@ -1,6 +1,6 @@
 # Mailflow
 
-Mailflow is an offline-first Windows desktop workspace for permission-based email campaigns. It includes a campaign composer, CSV audience import, contact personalization, reusable templates, local campaign history, authenticated SMTP delivery, and a Windows NSIS installer.
+Mailflow is an offline-first Windows and Linux desktop workspace for permission-based email campaigns. It includes a campaign composer, CSV audience import, contact personalization, reusable templates, local campaign history, authenticated SMTP delivery, a Windows NSIS installer, and Linux AppImage and Debian packages.
 
 ## Run from source
 
@@ -8,9 +8,9 @@ Mailflow is an offline-first Windows desktop workspace for permission-based emai
 2. From this folder, run `npm install`.
 3. Run `npm start`.
 
-## Build the Windows installer
+## Build for Windows and Linux
 
-Run `npm run build` on Windows or Linux. The installer is written to the `dist` folder. `npm run build:dir` creates an unpacked Windows application for a quick packaging check.
+Run `npm run build` on the target operating system to create its native package in `dist`. Alternatively, run `npm run build:win` on Windows for the NSIS installer, or `npm run build:linux` on Linux for AppImage and Debian packages. `npm run build:dir` and `npm run build:linux:dir` create unpacked builds for quick checks.
 
 ## First use
 
@@ -20,7 +20,7 @@ Run `npm run build` on Windows or Linux. The installer is written to the `dist` 
 4. Write a message. Use `{{name}}` for first-name personalization. Every message includes the configured postal address and a mailto unsubscribe link. Replies to unsubscribe must be handled promptly; mark the address `unsubscribed` in your audience source before importing again. Existing local unsubscribe flags are preserved during imports.
 5. Confirm that recipients opted in, review the campaign, and send. Mailflow sends individually with at least one second between messages and caps each send at 500 recipients.
 
-Templates, contacts, drafts, and activity history are stored locally in the app profile. SMTP credentials are encrypted using the operating system's secure storage. The app does not provide a hosted unsubscribe endpoint, delivery analytics, or scheduled/background campaigns; keep the app open while a campaign is sending.
+Templates, contacts, drafts, and activity history are stored locally in the app profile. SMTP credentials use the operating system's secure credential store. On Linux, GNOME Keyring/Libsecret or KDE Wallet must be available; Mailflow will not save a password using Electron's insecure `basic_text` fallback. The app does not provide a hosted unsubscribe endpoint, delivery analytics, or scheduled/background campaigns; keep the app open while a campaign is sending.
 
 ## CSV example
 
