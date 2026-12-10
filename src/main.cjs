@@ -23,6 +23,18 @@ function writeSettings(settings) {
   fs.writeFileSync(settingsPath(), JSON.stringify(settings, null, 2), { mode: 0o600 });
 }
 
+function ensureSecureCredentialStorage() {
+  if (!safeStorage.isEncryptionAvailable()) {
+    throw new Error("Secure credential storage is unavailable on this device.");
+  }
+  if (process.platform === "linux") {
+    const backend = safeStorage.getSelectedStorageBackend();
+    if (backend === "basic_text" || backend === "unknown") {
+      throw new Error("Set up GNOME Keyring/Libsecret or KDE Wallet to securely store your SMTP password.");
+    }
+  }
+}
+
 function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1440,
@@ -92,9 +104,7 @@ ipcMain.handle("settings:save", (_event, input) => {
   settings.fromEmail = fromEmail;
   settings.postalAddress = postalAddress;
   if (typeof input.password === "string" && input.password.length > 0) {
-    if (!safeStorage.isEncryptionAvailable()) {
-      throw new Error("Secure credential storage is unavailable on this device.");
-    }
+    ensureSecureCredentialStorage();
     settings.password = safeStorage.encryptString(input.password).toString("base64");
   }
   writeSettings(settings);
@@ -104,6 +114,7 @@ ipcMain.handle("settings:save", (_event, input) => {
 ipcMain.handle("settings:test", async () => {
   const settings = readSettings();
   if (!settings.password) throw new Error("Save your SMTP password before testing the connection.");
+  ensureSecureCredentialStorage();
   const password = safeStorage.decryptString(Buffer.from(settings.password, "base64"));
   const transporter = nodemailer.createTransport({
     host: settings.host,
@@ -142,6 +153,7 @@ ipcMain.handle("campaign:send", async (event, campaign) => {
   }
   const settings = readSettings();
   if (!settings.password || !settings.postalAddress) throw new Error("Configure your SMTP account and postal address first.");
+  ensureSecureCredentialStorage();
   const password = safeStorage.decryptString(Buffer.from(settings.password, "base64"));
   const transporter = nodemailer.createTransport({
     host: settings.host,
