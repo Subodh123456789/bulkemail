@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;"
+    />
+    <title>Mailflow</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Mailflow home">
+          <span class="brand-mark">m</span>
+          <span class="brand-name">mailflow<span class="brand-period">.</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="navigation" aria-label="Main navigation">
+          <button class="nav-item active" data-page="campaign"><span class="nav-icon">✳</span> Campaigns</button>
+          <button class="nav-item" data-page="contacts"><span class="nav-icon">♧</span> Audience</button>
+          <button class="nav-item" data-page="templates"><span class="nav-icon">▤</span> Templates</button>
+          <button class="nav-item" data-page="activity"><span class="nav-icon">◷</span> Activity</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <div class="help-icon">✦</div>
+            <strong>Make every email count.</strong>
+            <p>Thoughtful campaigns start with people who want to hear from you.</p>
+          </div>
+          <button class="nav-item settings-link" data-page="settings"><span class="nav-icon">⚙</span> Settings</button>
+          <div class="profile">
+            <div class="avatar">M</div>
+            <div><strong>My workspace</strong><span>Local account</span></div>
+            <span class="profile-dots">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs">Workspace <span>/</span> <strong id="crumb-current">New campaign</strong></div>
+          <div class="topbar-right">
+            <span class="secure-status"><i></i><span id="smtp-status">Email not connected</span></span>
+            <button class="icon-button" id="open-settings" aria-label="Email settings">⚙</button>
+          </div>
+        </header>
+
+        <section class="page active" id="page-campaign">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">YOUR NEXT GREAT SEND</div>
+              <h1>New campaign<span class="heading-dot">.</span></h1>
+              <p class="subtitle">A little personal goes a long way. Make it yours.</p>
+            </div>
+            <div class="heading-art" aria-hidden="true"><span>✳</span><i></i><b></b></div>
+          </div>
+          <div class="campaign-layout">
+            <div class="composer-column">
+              <section class="card compose-card">
+                <div class="section-title"><span class="step-number">01</span><div><h2>Compose your email</h2><p>Write something worth opening.</p></div></div>
+                <label class="field-label" for="campaign-name">CAMPAIGN NAME <span class="optional">INTERNAL</span></label>
+                <input id="campaign-name" class="input" placeholder="e.g. December product update" />
+                <label class="field-label" for="subject">SUBJECT LINE</label>
+                <input id="subject" class="input" maxlength="160" placeholder="A good subject starts a conversation…" />
+                <div class="merge-hint">Personalize with <button class="inline-token" data-token="{{name}}">{{name}}</button></div>
+                <label class="field-label" for="body">EMAIL MESSAGE</label>
+                <textarea id="body" class="input message-input" placeholder="Hi {{name}},&#10;&#10;Write your message here. Keep it warm, clear, and useful.&#10;&#10;Thanks,&#10;Your name"></textarea>
+                <div class="editor-footer"><span>Plain text email · {{name}} is personalized</span><span id="char-count">0 characters</span></div>
+              </section>
+
+              <section class="card audience-card">
+                <div class="section-title"><span class="step-number">02</span><div><h2>Choose your audience</h2><p>Only send to people who asked to hear from you.</p></div></div>
+                <div class="audience-drop" id="drop-zone">
+                  <div class="upload-mark">↥</div>
+                  <div class="drop-copy"><strong>Drop a CSV here, or <button id="browse-csv" class="text-button">browse files</button></strong><span>Use columns: email, name, opted_in, unsubscribed</span></div>
+                  <input id="csv-input" type="file" accept=".csv,text/csv" hidden />
+                </div>
+                <div class="audience-summary">
+                  <div class="recipient-icon">♧</div>
+                  <div class="recipient-copy"><strong id="audience-title">No audience selected</strong><span id="audience-detail">Import a list to see eligible recipients</span></div>
+                  <button class="text-button" id="clear-audience" hidden>Clear</button>
+                </div>
+                <div class="consent-row">
+                  <input id="consent" type="checkbox" />
+                  <label for="consent">I confirm these contacts explicitly opted in to receive email from me.</label>
+                </div>
+              </section>
+
+              <section class="card send-card">
+                <div class="section-title"><span class="step-number">03</span><div><h2>When should it go?</h2><p>Send now, or save your work for later.</p></div></div>
+                <div class="send-options">
+                  <label class="radio-option selected"><input type="radio" name="send-mode" value="now" checked /><span class="radio-dot"></span><span><strong>Send campaign</strong><small>Deliver steadily, one at a time</small></span><span class="send-now-icon">➜</span></label>
+                  <label class="radio-option"><input type="radio" name="send-mode" value="draft" /><span class="radio-dot"></span><span><strong>Save as draft</strong><small>Keep editing and send when you're ready</small></span></label>
+                </div>
+              </section>
+            </div>
+
+            <aside class="preview-column">
+              <section class="card preview-card">
+                <div class="preview-top"><div><div class="eyebrow">LIVE PREVIEW</div><h2>Your email</h2></div><span class="preview-device">▣</span></div>
+                <div class="email-preview">
+                  <div class="mail-top"><div class="mini-brand">m</div><span>Inbox <span>Today</span></span></div>
+                  <div class="mail-subject" id="preview-subject">Your subject line goes here</div>
+                  <div class="mail-from"><div class="sender-avatar">M</div><div><strong id="preview-from">Your name</strong><span>to me <span>⌄</span></span></div><span class="mail-time">now</span></div>
+                  <div class="mail-body" id="preview-body">Hi Alex,<br><br>Your message will show up here as you write. Make it personal, helpful, and unmistakably you.<br><br>Thanks,<br>Your name</div>
+                  <div class="mail-unsubscribe">You are receiving this because you signed up for updates.<br><a href="#">Unsubscribe</a></div>
+                </div>
+                <div class="preview-note"><span>✳</span> Looks good in every inbox. Messages are sent individually.</div>
+              </section>
+              <section class="compliance-note"><span class="note-icon">✓</span><div><strong>People first, always.</strong><p>Unsubscribed contacts are automatically excluded. Include a clear unsubscribe option in every campaign.</p></div></section>
+            </aside>
+          </div>
+          <div class="bottom-actions">
+            <span class="draft-status" id="draft-status">Draft saved locally</span>
+            <div><button class="button button-quiet" id="save-draft">Save draft</button><button class="button button-primary" id="send-button">Review &amp; send <span>→</span></button></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-contacts">
+          <div class="page-heading compact"><div><div class="eyebrow">PEOPLE FIRST</div><h1>Your audience<span class="heading-dot">.</span></h1><p class="subtitle">Manage opted-in contacts and honor every unsubscribe.</p></div></div>
+          <section class="card list-card"><div class="list-toolbar"><div><h2>Contacts <span class="count-pill" id="contact-count">0</span></h2><p>Only opted-in, subscribed contacts are eligible for campaigns.</p></div><button class="button button-primary" id="contacts-import">Import CSV <span>↥</span></button></div><div class="table-wrap"><table><thead><tr><th>CONTACT</th><th>OPT-IN</th><th>STATUS</th></tr></thead><tbody id="contact-rows"><tr><td colspan="3" class="empty-row">Import a CSV from the campaign page to see contacts here.</td></tr></tbody></table></div></section>
+        </section>
+
+        <section class="page" id="page-templates">
+          <div class="page-heading compact"><div><div class="eyebrow">A GOOD PLACE TO START</div><h1>Email templates<span class="heading-dot">.</span></h1><p class="subtitle">Save reusable messages and keep your best ideas close.</p></div><button class="button button-primary" id="new-template">＋ New template</button></div>
+          <div class="template-grid" id="template-grid"></div>
+        </section>
+
+        <section class="page" id="page-activity">
+          <div class="page-heading compact"><div><div class="eyebrow">THE PAPER TRAIL</div><h1>Campaign activity<span class="heading-dot">.</span></h1><p class="subtitle">A local history of campaigns sent from this device.</p></div></div>
+          <section class="card list-card"><div class="list-toolbar"><div><h2>Recent sends</h2><p>Your campaign history stays on this device.</p></div></div><div class="table-wrap"><table><thead><tr><th>CAMPAIGN</th><th>DATE</th><th>DELIVERED</th><th>FAILED</th></tr></thead><tbody id="activity-rows"><tr><td colspan="4" class="empty-row">No campaigns sent yet.</td></tr></tbody></table></div></section>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-heading compact"><div><div class="eyebrow">YOUR ACCOUNT, YOUR CONTROL</div><h1>Email settings<span class="heading-dot">.</span></h1><p class="subtitle">Connect an authenticated SMTP account to deliver campaigns.</p></div></div>
+          <section class="card settings-card"><div class="settings-intro"><div class="settings-badge">✉</div><div><h2>SMTP connection</h2><p>Your password is encrypted by Windows and stored only on this device.</p></div></div>
+            <div class="settings-grid"><div><label class="field-label" for="smtp-host">SMTP SERVER</label><input id="smtp-host" class="input" placeholder="smtp.example.com" /></div><div><label class="field-label" for="smtp-port">PORT</label><input id="smtp-port" class="input" type="number" min="1" max="65535" value="587" /></div>
+              <div><label class="field-label" for="smtp-user">ACCOUNT EMAIL</label><input id="smtp-user" class="input" type="email" placeholder="you@example.com" /></div><div><label class="field-label" for="smtp-name">SENDER DISPLAY NAME</label><input id="smtp-name" class="input" placeholder="Your name or organization" /></div>
+              <div class="full-field"><label class="field-label" for="smtp-password">SMTP PASSWORD / APP PASSWORD</label><input id="smtp-password" class="input" type="password" placeholder="Enter to update saved password" /><span class="field-help">For Gmail, use an app password. Never use your account’s regular password if your provider offers app passwords.</span></div>
+              <div class="full-field"><label class="field-label" for="smtp-address">POSTAL ADDRESS FOR EMAIL FOOTER</label><input id="smtp-address" class="input" placeholder="Your business or mailing address" /></div>
+              <label class="tls-option"><input id="smtp-secure" type="checkbox" /> Use SSL/TLS immediately (usually port 465)</label>
+            </div>
+            <div class="from-restriction"><span>ⓘ</span> For account safety, sender email must match your authenticated account address.</div>
+            <div class="settings-actions"><button class="button button-quiet" id="test-smtp">Test connection</button><button class="button button-primary" id="save-smtp">Save settings</button></div>
+            <div id="settings-message" class="settings-message" role="status"></div>
+          </section>
+        </section>
+      </main>
+      <div id="toast" class="toast" role="status"></div>
+      <div id="modal-root"></div>
+    </div>
+    <script src="renderer.js"></script>
+  </body>
+</html>
