@@ -1,0 +1,41 @@
+{
+  "name": "mailflow-desktop",
+  "version": "1.0.0",
+  "description": "A desktop workspace for permission-based email campaigns.",
+  "main": "src/main.cjs",
+  "author": "Subodh Subedi",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis",
+    "build:dir": "electron-builder --win dir",
+    "check": "node --check src/main.cjs && node --check src/preload.cjs && node --check src/renderer.js"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.6"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.mailflow.desktop",
+    "productName": "Mailflow",
+    "asar": true,
+    "files": [
+      "src/**/*",
+      "package.json",
+      "node_modules/nodemailer/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
